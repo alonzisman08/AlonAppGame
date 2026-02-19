@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="AlonAppGame.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:AlonAppGame.Views"
+    Title="AlonAppGame">
+    <ShellContent
+     Title="Home Page"
+     ContentTemplate="{DataTemplate views:MainPage}"
+     Route="MainPage" />
+        <ShellContent
+     Title="Sign Up"
+    ContentTemplate="{DataTemplate views:SignUpPage}"
+     Route="SignUpPage" />
+    <ShellContent
+     Title="Sign In"
+     ContentTemplate="{DataTemplate views:SignInPage}"
+     Route="SignInPage" />  
+    <Shell.TitleView>
+        <HorizontalStackLayout>
+            <Button
+            Margin="5"
+            BackgroundColor="Wheat"
+            Command="{Binding LogoutCommand}"
+            FontSize="24"
+            FontFamily="MyMaterialSymbols"
+            TextColor="Black"
+            Text="logout"
+            HorizontalOptions="Start" />
+
+            <Button
+            Margin="0,5,5,5"
+            BackgroundColor="Wheat"
+            Command="{Binding AdminLoginCommand}"
+            FontSize="24"
+            FontFamily="MyMaterialSymbols"
+            TextColor="Black"
+            Text="&#xf02e;"
+            HorizontalOptions="Start"
+             IsVisible="{Binding IsAdmin}" />
+            <Button
+            Margin="0,5,5,5"
+            BackgroundColor="Wheat"
+            Command="{Binding HomeCommand}"
+            FontSize="24"
+            FontFamily="MyMaterialSymbols"
+            TextColor="Black"
+            Text="&#xe88a;"
+            HorizontalOptions="Start" />
+            <Button
+    Margin="0,5,5,5"
+    BackgroundColor="Wheat"
+    Command="{Binding AccountCommand}"
+    FontSize="24"
+    FontFamily="MyMaterialSymbols"
+    TextColor="Black"
+    Text="&#xe7fd;" 
+    HorizontalOptions="Start" />
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+
+</Shell>

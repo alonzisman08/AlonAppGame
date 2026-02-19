@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:AlonAppGame.Models"
+             xmlns:viewmodels="clr-namespace:AlonAppGame.ViewModels"
+             x:DataType="viewmodels:UsersListPageViewModel"
+             x:Class="AlonAppGame.Views.UsersListPage"
+             Title="Users List">
+
+    <Grid RowDefinitions="0.13*, 0.13*, 0.9*">
+
+        <Grid ColumnDefinitions="7*,3*">
+            <Label
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Margin="80,0,0,0"
+                TextColor="CadetBlue"
+                FontAttributes="Bold"
+                Text="Users List" />
+
+            <Button
+                Grid.Column="1"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Background="Green"
+                TextColor="White"
+                Text="Add"
+                FontSize="20" />
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="7*,3*">
+            <SearchBar
+                Text="{Binding SearchText}"
+                SearchCommand="{Binding SearchCommand}"
+                Placeholder="find user" />
+
+            <Button
+                Grid.Column="1"
+                Margin="0,0,0,15"
+                Background="Transparent"
+                ImageSource="filteroff.png"
+                Command="{Binding ClearFilterCommand}" />
+        </Grid>
+
+        <RefreshView Grid.Row="2"
+                     Command="{Binding RefreshCommand}"
+                     IsRefreshing="{Binding IsRefreshing}">
+
+            <CollectionView
+    x:Name="UsersCollection"
+    ItemsSource="{Binding AllUsers}"
+    SelectionMode="Single"
+    SelectedItem="{Binding SelectedUser}">
+
+                <CollectionView.EmptyView>
+                    <StackLayout Padding="20" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label HorizontalTextAlignment="Center" TextColor="Gray" Text="Users not found!" FontSize="24" />
+                    </StackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:AppUser">
+                        <Border
+                            Margin="15,7"
+                            Padding="15"
+                            Background="White"
+                            Stroke="LightGray"
+                            StrokeShape="RoundRectangle 10">
+
+                            <Grid
+                                RowDefinitions="Auto, Auto"
+                                ColumnDefinitions="*, Auto"
+                                RowSpacing="5">
+
+                                <HorizontalStackLayout Grid.Row="0" Grid.Column="0">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="16"
+                                        Text="{Binding FirstName}"
+                                        VerticalOptions="Center" />
+
+                                    <Label
+                                        Margin="5,0,0,0"
+                                        FontAttributes="Bold"
+                                        FontSize="16"
+                                        Text="{Binding LastName}"
+                                        VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+
+                                <Border
+                                    Grid.RowSpan="2"
+                                    Grid.Column="1"
+                                    Padding="10,5"
+                                    BackgroundColor="{AppThemeBinding Light=LightGray, Dark=#333333}"
+                                    StrokeShape="RoundRectangle 15"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="12"
+                                        Text="{Binding RegDate, StringFormat='{0:dd/MM/yyyy}'}"
+                                        VerticalOptions="Center" />
+                                </Border>
+
+                                <Label
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    FontSize="13"
+                                    Text="{Binding UserEmail}"
+                                    TextColor="Gray"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

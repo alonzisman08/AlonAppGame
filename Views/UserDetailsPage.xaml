@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AlonAppGame.Views.UserDetailsPage"
+             Title="UserDetailsPage"
+             NavigationPage.HasNavigationBar="False">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0.0" Color="#087e8b" />
+            <GradientStop Offset="1.0" Color="#f4f9e9" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="1.5*,4*,*"
+          ColumnDefinitions="*,8*,*">
+
+        <ImageButton Grid.Column="1"
+                     HorizontalOptions="End"
+                     VerticalOptions="Start"
+                     Margin="0,20,0,0"
+                     BackgroundColor="Transparent"
+                     IsVisible="{Binding IsAdmin}"
+                     Command="{Binding DeleteUserCommand}">
+            <ImageButton.Source>
+                <FontImageSource FontFamily="MyMaterialSymbols"
+                                 Glyph="&#xe872;"
+                                 Size="30"
+                                 Color="Wheat" />
+            </ImageButton.Source>
+        </ImageButton>
+
+        <HorizontalStackLayout Grid.Column="1"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+            <Label TextColor="Wheat"
+                   Text="Account Details"
+                   FontSize="24" />
+        </HorizontalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1"
+                             Grid.Column="1">
+
+            <Border Margin="0,0,0,10" Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8">
+                <Entry Text="{Binding FirstName}" Placeholder="First Name" TextColor="White" PlaceholderColor="LightGray"/>
+            </Border>
+
+            <Border Margin="0,0,0,10" Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8">
+                <Entry Text="{Binding LastName}" Placeholder="Last Name" TextColor="White" PlaceholderColor="LightGray"/>
+            </Border>
+
+            <Border Margin="0,0,0,10" Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8">
+                <Entry Text="{Binding Email}" Placeholder="Email" TextColor="White" PlaceholderColor="LightGray"/>
+            </Border>
+
+            <Border Margin="0,0,0,10" Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8">
+                <Entry Text="{Binding Mobile}" Placeholder="Mobile" TextColor="White" PlaceholderColor="LightGray"/>
+            </Border>
+
+
+
+
+
+        </VerticalStackLayout>
+        <Button Grid.Row="2" 
+            Grid.Column="1"
+            Text="Save Changes" 
+            Command="{Binding UpdateUserCommand}"
+            BackgroundColor="Wheat"
+            TextColor="#642B73"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            WidthRequest="200" />
+    </Grid>
+</ContentPage>
