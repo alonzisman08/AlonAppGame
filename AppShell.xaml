@@ -21,7 +21,7 @@
         <HorizontalStackLayout>
             <Button
             Margin="5"
-            BackgroundColor="Wheat"
+            BackgroundColor="LightSteelBlue"
             Command="{Binding LogoutCommand}"
             FontSize="24"
             FontFamily="MyMaterialSymbols"
@@ -31,7 +31,7 @@
 
             <Button
             Margin="0,5,5,5"
-            BackgroundColor="Wheat"
+            BackgroundColor="LightSteelBlue"
             Command="{Binding AdminLoginCommand}"
             FontSize="24"
             FontFamily="MyMaterialSymbols"
@@ -41,7 +41,7 @@
              IsVisible="{Binding IsAdmin}" />
             <Button
             Margin="0,5,5,5"
-            BackgroundColor="Wheat"
+            BackgroundColor="LightSteelBlue"
             Command="{Binding HomeCommand}"
             FontSize="24"
             FontFamily="MyMaterialSymbols"
@@ -50,7 +50,7 @@
             HorizontalOptions="Start" />
             <Button
     Margin="0,5,5,5"
-    BackgroundColor="Wheat"
+    BackgroundColor="LightSteelBlue"
     Command="{Binding AccountCommand}"
     FontSize="24"
     FontFamily="MyMaterialSymbols"

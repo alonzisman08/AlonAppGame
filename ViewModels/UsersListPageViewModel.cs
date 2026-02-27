@@ -13,7 +13,7 @@ namespace AlonAppGame.ViewModels
     public class UsersListPageViewModel : ViewModelBase
     {
         #region Fields
-        private string? _searchText; //Text entered in the search bar
+        private string? _searchText; //Text entered in the search bar3
         private ObservableCollection<AppUser> _allUsers;
         private AppUser? _selectedUser;
         #endregion
