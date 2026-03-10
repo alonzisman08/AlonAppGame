@@ -3,5 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AlonAppGame.Views.MainPage"
              Title="MainPage">
+    <Label
+        Text="Want to Find your next trip? Start Now!"
+        ></Label>
 
 </ContentPage>
