@@ -15,6 +15,8 @@ namespace AlonAppGame.ViewModels
 
         public ICommand AdminLoginCommand { get; }
         public ICommand HomeCommand { get; }
+        public ICommand TripsListCommand { get; }
+        public ICommand MyTripsCommand { get; }
 
         public bool IsAdmin { get => (App.Current as App)?.CurrentUser?.IsAdmin ?? false; }
 
@@ -24,8 +26,9 @@ namespace AlonAppGame.ViewModels
             LogoutCommand = new Command(async () => await Logout());
             HomeCommand = new Command(HomePage);
 
-            // --- 2. חיבור הפקודה לפונקציה ---
             AccountCommand = new Command(async () => await GoToUserDetails());
+            TripsListCommand = new Command(async () => await Shell.Current.GoToAsync(nameof(Views.TripsListPage)));
+            MyTripsCommand = new Command(async () => await Shell.Current.GoToAsync("MyTripsPage"));
         }
 
         // --- 3. הפונקציה שמנווטת לדף העדכון הקיים ---

@@ -12,15 +12,24 @@ namespace AlonAppGame.ViewModels
     public class AdminPageViewModel  : ViewModelBase
     {
         public Command GoToUsersListCommand { get; }
+        public Command GoToAddTripCommand { get; }
+        public Command GoToTripsListCommand { get; }
 
         public AdminPageViewModel()
         {
-            // אתחול הפקודה בבנאי
             GoToUsersListCommand = new Command(async () =>
             {
-
-                // במקום השורה הישנה עם ה-//, שים את זו:
                 await Shell.Current.GoToAsync("UsersListPage");
+            });
+
+            GoToAddTripCommand = new Command(async () =>
+            {
+                await Shell.Current.GoToAsync("AddTripPage");
+            });
+
+            GoToTripsListCommand = new Command(async () =>
+            {
+                await Shell.Current.GoToAsync("TripsListPage");
             });
         }
 

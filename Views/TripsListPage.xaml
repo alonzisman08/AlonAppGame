@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:AlonAppGame.Models"
+             xmlns:viewmodels="clr-namespace:AlonAppGame.ViewModels"
+             x:DataType="viewmodels:TripsListPageViewModel"
+             x:Class="AlonAppGame.Views.TripsListPage"
+             Title="Trips List">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0.0" Color="#087e8b" />
+            <GradientStop Offset="1.0" Color="#f4f9e9" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto, Auto, *" Padding="10">
+
+        <Label Text="Trips List"
+               FontSize="24"
+               TextColor="White"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,10" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="7*,3*" Margin="0,5">
+            <SearchBar Text="{Binding SearchText}"
+                       SearchCommand="{Binding SearchCommand}"
+                       Placeholder="Search trip..."
+                       TextColor="White"
+                       PlaceholderColor="LightGray" />
+            <Button Grid.Column="1"
+                    Margin="0,0,0,15"
+                    Background="Transparent"
+                    ImageSource="filteroff.png"
+                    Command="{Binding ClearFilterCommand}" />
+        </Grid>
+
+        <RefreshView Grid.Row="2"
+                     Command="{Binding GetAllTripsCommand}"
+                     IsRefreshing="{Binding IsBusy}">
+
+            <CollectionView ItemsSource="{Binding AllTrips}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedTrip}">
+
+                <CollectionView.EmptyView>
+                    <StackLayout Padding="20" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label HorizontalTextAlignment="Center" TextColor="White" Text="No trips found" FontSize="20" />
+                    </StackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Trip">
+                        <Border Margin="10,5" Padding="15"
+                                Background="White"
+                                Stroke="LightGray"
+                                StrokeShape="RoundRectangle 10">
+
+                            <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="*, Auto" RowSpacing="4">
+
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding Name}"
+                                       FontAttributes="Bold"
+                                       FontSize="17"
+                                       TextColor="#087e8b" />
+
+                                <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
+                                        Padding="8,4"
+                                        BackgroundColor="#087e8b"
+                                        StrokeShape="RoundRectangle 12"
+                                        VerticalOptions="Center">
+                                    <Label FontSize="12"
+                                           TextColor="White"
+                                           FontAttributes="Bold">
+                                        <Label.Text>
+                                            <MultiBinding StringFormat="{}{0}">
+                                                <Binding Path="DifficultyLevels[0]" FallbackValue="—" />
+                                            </MultiBinding>
+                                        </Label.Text>
+                                    </Label>
+                                </Border>
+
+                                <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Spacing="5">
+                                    <Label Text="Region:" FontSize="13" TextColor="Gray" />
+                                    <Label Text="{Binding Regions[0], FallbackValue='—'}"
+                                           FontSize="13" TextColor="Gray" />
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Spacing="10">
+                                    <Label FontSize="12" TextColor="Gray">
+                                        <Label.Text>
+                                            <MultiBinding StringFormat="{}{0} | {1}">
+                                                <Binding Path="TrailLengthRanges[0]" FallbackValue="—" />
+                                                <Binding Path="DurationRanges[0]" FallbackValue="—" />
+                                            </MultiBinding>
+                                        </Label.Text>
+                                    </Label>
+                                </HorizontalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

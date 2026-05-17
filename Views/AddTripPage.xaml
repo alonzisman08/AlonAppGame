@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AlonAppGame.Views.AddTripPage"
+             Title="Add New Trip">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0.0" Color="#087e8b" />
+            <GradientStop Offset="1.0" Color="#f4f9e9" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Add New Trip"
+                   FontSize="24"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Trip Name" TextColor="White" FontSize="16" FontAttributes="Bold" />
+            <Border Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8">
+                <Entry Text="{Binding TripName}" Placeholder="Enter trip name" TextColor="White" PlaceholderColor="LightGray" />
+            </Border>
+
+            <Label Text="Region" TextColor="White" FontSize="16" FontAttributes="Bold" />
+            <CollectionView ItemsSource="{Binding RegionOptions}"
+                            ItemsLayout="HorizontalList"
+                            HeightRequest="45">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Button Text="{Binding Name}"
+                                BackgroundColor="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}"
+                                TextColor="White"
+                                Margin="3"
+                                CornerRadius="15"
+                                HeightRequest="40"
+                                FontSize="13"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleOptionCommand}"
+                                CommandParameter="{Binding .}" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Season" TextColor="White" FontSize="16" FontAttributes="Bold" />
+            <CollectionView ItemsSource="{Binding SeasonOptions}"
+                            ItemsLayout="HorizontalList"
+                            HeightRequest="45">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Button Text="{Binding Name}"
+                                BackgroundColor="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}"
+                                TextColor="White"
+                                Margin="3"
+                                CornerRadius="15"
+                                HeightRequest="40"
+                                FontSize="13"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleOptionCommand}"
+                                CommandParameter="{Binding .}" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Trail Length" TextColor="White" FontSize="16" FontAttributes="Bold" />
+            <CollectionView ItemsSource="{Binding TrailLengthOptions}"
+                            ItemsLayout="HorizontalList"
+                            HeightRequest="45">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Button Text="{Binding Name}"
+                                BackgroundColor="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}"
+                                TextColor="White"
+                                Margin="3"
+                                CornerRadius="15"
+                                HeightRequest="40"
+                                FontSize="13"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleOptionCommand}"
+                                CommandParameter="{Binding .}" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Duration" TextColor="White" FontSize="16" FontAttributes="Bold" />
+            <CollectionView ItemsSource="{Binding DurationOptions}"
+                            ItemsLayout="HorizontalList"
+                            HeightRequest="45">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Button Text="{Binding Name}"
+                                BackgroundColor="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}"
+                                TextColor="White"
+                                Margin="3"
+                                CornerRadius="15"
+                                HeightRequest="40"
+                                FontSize="13"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleOptionCommand}"
+                                CommandParameter="{Binding .}" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Difficulty" TextColor="White" FontSize="16" FontAttributes="Bold" />
+            <CollectionView ItemsSource="{Binding DifficultyOptions}"
+                            ItemsLayout="HorizontalList"
+                            HeightRequest="45">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Button Text="{Binding Name}"
+                                BackgroundColor="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}"
+                                TextColor="White"
+                                Margin="3"
+                                CornerRadius="15"
+                                HeightRequest="40"
+                                FontSize="13"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleOptionCommand}"
+                                CommandParameter="{Binding .}" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Label Text="Water Source?" TextColor="White" FontSize="16" FontAttributes="Bold" VerticalOptions="Center" />
+                <Switch IsToggled="{Binding HasWater}" OnColor="#087e8b" />
+            </HorizontalStackLayout>
+
+            <Button Text="Save Trip"
+                    Command="{Binding SaveTripCommand}"
+                    BackgroundColor="Wheat"
+                    TextColor="#087e8b"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Margin="0,10,0,20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

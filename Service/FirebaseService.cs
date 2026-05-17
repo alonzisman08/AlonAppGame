@@ -94,5 +94,125 @@ namespace AlonAppGame.Service
             if (string.IsNullOrEmpty(user.Uid)) return;
             await _db.Child("users").Child(user.Uid).DeleteAsync();
         }
+
+        // ===== טיולים =====
+
+        // הוספת טיול חדש ל-Database (למנהלים)
+        public async Task AddTripAsync(Trip trip)
+        {
+            var json = Newtonsoft.Json.JsonConvert.SerializeObject(trip);
+            var url = $"{FirebaseConfig.DatabaseUrl}trips.json";
+            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+            var response = await _httpClient.PostAsync(url, content);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                throw new Exception($"שגיאה בהוספת טיול: {error}");
+            }
+        }
+
+        // שליפת כל הטיולים מה-Database
+        public async Task<List<Trip>> GetTripsAsync()
+        {
+            var url = $"{FirebaseConfig.DatabaseUrl}trips.json";
+            var response = await _httpClient.GetAsync(url);
+            var body = await response.Content.ReadAsStringAsync();
+
+            if (string.IsNullOrEmpty(body) || body == "null")
+                return new List<Trip>();
+
+            var dict = Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, Trip>>(body);
+            if (dict == null) return new List<Trip>();
+
+            return dict.Select(kv =>
+            {
+                kv.Value.Uid = kv.Key;
+                return kv.Value;
+            }).ToList();
+        }
+
+        public async Task UpdateTripAsync(Trip trip)
+        {
+            if (string.IsNullOrEmpty(trip.Uid))
+                throw new Exception("Cannot update — trip Uid is missing.");
+
+            var json = Newtonsoft.Json.JsonConvert.SerializeObject(trip);
+            var url = $"{FirebaseConfig.DatabaseUrl}trips/{trip.Uid}.json";
+            var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+            var response = await _httpClient.PutAsync(url, content);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                throw new Exception($"Firebase error: {response.StatusCode} — {error}");
+            }
+        }
+
+        public async Task DeleteTripAsync(Trip trip)
+        {
+            if (string.IsNullOrEmpty(trip.Uid)) return;
+
+            var url = $"{FirebaseConfig.DatabaseUrl}trips/{trip.Uid}.json";
+            var response = await _httpClient.DeleteAsync(url);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                throw new Exception($"שגיאה במחיקת טיול: {error}");
+            }
+        }
+        public async Task SaveTripForUserAsync(string userUid, string tripUid)
+        {
+            var url = $"{FirebaseConfig.DatabaseUrl}users/{userUid}/savedTrips/{tripUid}.json";
+            var content = new StringContent("true", System.Text.Encoding.UTF8, "application/json");
+            var response = await _httpClient.PutAsync(url, content);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                throw new Exception($"Firebase error: {response.StatusCode} — {error}");
+            }
+        }
+
+        public async Task<List<string>> GetSavedTripIdsAsync(string userUid)
+        {
+            var url = $"{FirebaseConfig.DatabaseUrl}users/{userUid}/savedTrips.json";
+            var response = await _httpClient.GetAsync(url);
+            var body = await response.Content.ReadAsStringAsync();
+
+            if (string.IsNullOrEmpty(body) || body == "null")
+                return new List<string>();
+
+            var dict = Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, bool>>(body);
+            return dict?.Keys.ToList() ?? new List<string>();
+        }
+
+        public async Task<Trip?> GetTripByIdAsync(string tripUid)
+        {
+            var url = $"{FirebaseConfig.DatabaseUrl}trips/{tripUid}.json";
+            var response = await _httpClient.GetAsync(url);
+            var body = await response.Content.ReadAsStringAsync();
+
+            if (string.IsNullOrEmpty(body) || body == "null")
+                return null;
+
+            var trip = Newtonsoft.Json.JsonConvert.DeserializeObject<Trip>(body);
+            if (trip != null)
+                trip.Uid = tripUid;
+            return trip;
+        }
+
+        public async Task RemoveSavedTripAsync(string userUid, string tripUid)
+        {
+            var url = $"{FirebaseConfig.DatabaseUrl}users/{userUid}/savedTrips/{tripUid}.json";
+            var response = await _httpClient.DeleteAsync(url);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                throw new Exception($"Firebase error: {response.StatusCode} — {error}");
+            }
+        }
     }
 }

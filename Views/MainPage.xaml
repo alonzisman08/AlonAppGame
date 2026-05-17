@@ -2,9 +2,40 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AlonAppGame.Views.MainPage"
-             Title="MainPage">
-    <Label
-        Text="Want to Find your next trip? Start Now!"
-        ></Label>
+             Title="Home">
 
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0.0" Color="#087e8b" />
+            <GradientStop Offset="1.0" Color="#f4f9e9" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <VerticalStackLayout VerticalOptions="Center" Spacing="20" Padding="30">
+
+        <Label Text="Find Your Next Trip"
+               FontSize="32"
+               FontAttributes="Bold"
+               TextColor="White"
+               HorizontalOptions="Center" />
+
+        <Label Text="Answer a few questions and we'll match you with the perfect hiking trip!"
+               FontSize="16"
+               TextColor="White"
+               HorizontalTextAlignment="Center"
+               HorizontalOptions="Center" />
+
+        <Button Text="Start Questionnaire"
+                Command="{Binding StartQuestionnaireCommand}"
+                BackgroundColor="Wheat"
+                TextColor="#087e8b"
+                FontAttributes="Bold"
+                FontSize="18"
+                CornerRadius="15"
+                HeightRequest="55"
+                WidthRequest="250"
+                HorizontalOptions="Center"
+                Margin="0,20,0,0" />
+
+    </VerticalStackLayout>
 </ContentPage>

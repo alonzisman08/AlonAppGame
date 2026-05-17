@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AlonAppGame.Views.TripViewPage"
+             Title="Trip Details">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0.0" Color="#087e8b" />
+            <GradientStop Offset="1.0" Color="#f4f9e9" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <!-- Trip Name -->
+            <Label Text="{Binding TripName}"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,20" />
+
+            <!-- Region -->
+            <Border Padding="15" Stroke="#ffffff30" StrokeShape="RoundRectangle 10" BackgroundColor="#ffffff20">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Region" FontSize="13" TextColor="Wheat" FontAttributes="Bold" />
+                    <Label Text="{Binding RegionsText}" FontSize="16" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Season -->
+            <Border Padding="15" Stroke="#ffffff30" StrokeShape="RoundRectangle 10" BackgroundColor="#ffffff20">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Season" FontSize="13" TextColor="Wheat" FontAttributes="Bold" />
+                    <Label Text="{Binding SeasonsText}" FontSize="16" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Trail Length -->
+            <Border Padding="15" Stroke="#ffffff30" StrokeShape="RoundRectangle 10" BackgroundColor="#ffffff20">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Trail Length" FontSize="13" TextColor="Wheat" FontAttributes="Bold" />
+                    <Label Text="{Binding TrailLengthText}" FontSize="16" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Duration -->
+            <Border Padding="15" Stroke="#ffffff30" StrokeShape="RoundRectangle 10" BackgroundColor="#ffffff20">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Duration" FontSize="13" TextColor="Wheat" FontAttributes="Bold" />
+                    <Label Text="{Binding DurationText}" FontSize="16" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Difficulty -->
+            <Border Padding="15" Stroke="#ffffff30" StrokeShape="RoundRectangle 10" BackgroundColor="#ffffff20">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Difficulty" FontSize="13" TextColor="Wheat" FontAttributes="Bold" />
+                    <Label Text="{Binding DifficultyText}" FontSize="16" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Water Source -->
+            <Border Padding="15" Stroke="#ffffff30" StrokeShape="RoundRectangle 10" BackgroundColor="#ffffff20">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Water Source" FontSize="13" TextColor="Wheat" FontAttributes="Bold" />
+                    <Label Text="{Binding WaterText}" FontSize="16" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Save Button -->
+            <Button Text="{Binding SaveButtonText}"
+                    Command="{Binding SaveTripCommand}"
+                    BackgroundColor="Wheat"
+                    TextColor="#087e8b"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    CornerRadius="10"
+                    HeightRequest="55"
+                    Margin="0,15,0,20"
+                    IsEnabled="{Binding IsAlreadySaved, Converter={StaticResource InvertBoolConverter}}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -34,6 +34,20 @@ namespace AlonAppGame
             builder.Services.AddTransient<MainPageViewModel>();
             builder.Services.AddTransient<AdminPage>();
             builder.Services.AddTransient<AdminPageViewModel>();
+            builder.Services.AddTransient<AddTripPage>();
+            builder.Services.AddTransient<AddTripPageViewModel>();
+            builder.Services.AddTransient<TripsListPage>();
+            builder.Services.AddTransient<TripsListPageViewModel>();
+            builder.Services.AddTransient<TripDetailsPage>();
+            builder.Services.AddTransient<TripDetailsPageViewModel>();
+            builder.Services.AddTransient<QuestionnairePage>();
+            builder.Services.AddTransient<QuestionnairePageViewModel>();
+            builder.Services.AddTransient<ResultsPage>();
+            builder.Services.AddTransient<ResultsPageViewModel>();
+            builder.Services.AddTransient<TripViewPage>();
+            builder.Services.AddTransient<TripViewPageViewModel>();
+            builder.Services.AddTransient<MyTripsPage>();
+            builder.Services.AddTransient<MyTripsPageViewModel>();
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
