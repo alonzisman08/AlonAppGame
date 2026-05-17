@@ -64,19 +64,22 @@ namespace AlonAppGame.ViewModels
 
         private async Task UpdateButton_Clicked()
         {
-            // עדכון האובייקט מהנתונים החדשים שהוקלדו
             ReceivedUser.FirstName = FirstName;
             ReceivedUser.LastName = LastName;
             ReceivedUser.UserEmail = Email;
             ReceivedUser.UMobile = Mobile;
 
-            // שמירה ב-DB 
-            DBMokup db = new DBMokup();
-            db.UpdateUser(ReceivedUser);
-
-            // חזרה לדף הקודם
-            await Shell.Current.GoToAsync("..");
-
+            try
+            {
+                await FirebaseService.Instance.UpdateUserAsync(ReceivedUser);
+                await Shell.Current.GoToAsync("..");
+            }
+            catch (Exception ex)
+            {
+                var page = Application.Current?.Windows[0].Page;
+                if (page != null)
+                    await page.DisplayAlert("שגיאה בעדכון", ex.Message, "OK");
+            }
         }
         private async Task DeleteButton_Clicked()
         {
@@ -84,9 +87,8 @@ namespace AlonAppGame.ViewModels
 
 
 
-            // 2. ביצוע המחיקה מה-DB
-            DBMokup db = new DBMokup();
-            db.RemoveUser(ReceivedUser);
+            // 2. ביצוע המחיקה מ-Firebase
+            await FirebaseService.Instance.DeleteUserAsync(ReceivedUser);
 
             // 3. בדיקה: מי המשתמש המחובר כרגע?
             var app = (App.Current as App);

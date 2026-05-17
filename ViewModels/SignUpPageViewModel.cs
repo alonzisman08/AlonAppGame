@@ -12,8 +12,6 @@ namespace AlonAppGame.ViewModels
 {
     public class SignUpPageViewModel : ViewModelBase
     {
-        DBMokup _db;
-
         private string? _firstName;
         private string? _lastName;
         private string? _email;
@@ -28,8 +26,6 @@ namespace AlonAppGame.ViewModels
 
         public SignUpPageViewModel()
         {
-            _db = new DBMokup();
-
             EntryAsPassword = true;
             PasswordIconCode = "\ue8f4";
             ShowPasswordCommand = new Command(TogglePasswordButton);
@@ -143,11 +139,12 @@ namespace AlonAppGame.ViewModels
                 }
             }
         }
+        private bool _isSigningUp;
         private async void SignUp()
         {
-            //Register user into DB
-            //Save User to Current User
-            //Go to Main Page
+            if (_isSigningUp) return;
+            _isSigningUp = true;
+
             string first = (FirstName ?? "").Trim();
             string last = (LastName ?? "").Trim();
             string email = (UserEmail ?? "").Trim();
@@ -164,14 +161,39 @@ namespace AlonAppGame.ViewModels
                 RegDate = DateTime.Now
             };
 
-            _db.AddUser(newUser);
-            if (App.Current is App currentApp)
+            try
             {
-                currentApp.CurrentUser = newUser;
-            }
-            Application.Current!.Windows[0].Page = new AppShell();
+                await FirebaseService.Instance.SignUpAsync(newUser);
 
-            // await Toast.Make($"SignUp new user", ToastDuration.Short, 14).Show();
+                if (App.Current is App currentApp)
+                {
+                    currentApp.CurrentUser = newUser;
+                }
+                Application.Current!.Windows[0].Page = new AppShell();
+            }
+            catch (Firebase.Auth.FirebaseAuthHttpException authEx)
+            {
+                string msg = authEx.Reason switch
+                {
+                    Firebase.Auth.AuthErrorReason.EmailExists => "האימייל הזה כבר רשום. נסה להתחבר במקום.",
+                    Firebase.Auth.AuthErrorReason.WeakPassword => "הסיסמה חלשה מדי. צריך לפחות 6 תווים.",
+                    Firebase.Auth.AuthErrorReason.InvalidEmailAddress => "כתובת האימייל לא תקינה.",
+                    _ => $"שגיאה בהרשמה: {authEx.Reason}"
+                };
+                var page = Application.Current?.Windows[0].Page;
+                if (page != null)
+                    await page.DisplayAlert("הרשמה נכשלה", msg, "OK");
+            }
+            catch (Exception ex)
+            {
+                var page = Application.Current?.Windows[0].Page;
+                if (page != null)
+                    await page.DisplayAlert("שגיאה", ex.Message, "OK");
+            }
+            finally
+            {
+                _isSigningUp = false;
+            }
         }
         private bool Validate()
         {

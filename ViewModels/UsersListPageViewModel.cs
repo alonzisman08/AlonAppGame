@@ -73,12 +73,12 @@ namespace AlonAppGame.ViewModels
         {
             get
             {
-                return new Command(() =>
+                return new Command(async () =>
                 {
                     IsBusy = true; // סימון שהטעינה התחילה (יסובב את גלגל הרענון)
 
-                    // 1. משיכת הנתונים למשתנה זמני כדי לא לדרוס את הרשימה שלנו
-                    var usersFromDb = new DBMokup().GetUsers();
+                    // 1. משיכת הנתונים מ-Firebase למשתנה זמני
+                    var usersFromDb = await FirebaseService.Instance.GetUsersAsync();
 
                     // 2. ניקוי הרשימה שמוצגת על המסך
                     AllUsers.Clear();
@@ -108,7 +108,7 @@ namespace AlonAppGame.ViewModels
         public UsersListPageViewModel()
         {
             //Initialize properties and commands here
-            SearchCommand = new Command(OnSearch);
+            SearchCommand = new Command(async () => await OnSearch());
             ClearFilterCommand = new Command(ClearFilter, () => string.IsNullOrEmpty(SearchText));
             // Load all users from the database mockup
             //If this operation will be async, it could not be called in the constructor
@@ -124,14 +124,10 @@ namespace AlonAppGame.ViewModels
             throw new NotImplementedException();
 
         }
-        private void OnSearch()
+        private async Task OnSearch()
         {
-            // 1. יצירת חיבור למסד הנתונים
-            DBMokup db = new DBMokup();
-
-            // 2. שליפת כל המשתמשים המקוריים (כדי שיהיה לנו ממה לסנן)
-            // הערה: תוודא שיש לך פונקציה שמחזירה את כל הרשימה, למשל GetUsers או GetAllUsers
-            var allUsers = db.GetUsers();
+            // 1. שליפת כל המשתמשים מ-Firebase (כדי שיהיה לנו ממה לסנן)
+            var allUsers = await FirebaseService.Instance.GetUsersAsync();
 
             // 3. ניקוי הרשימה שמוצגת כרגע על המסך
             AllUsers.Clear();
