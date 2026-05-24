@@ -1,5 +1,6 @@
 ﻿using AlonAppGame.Models;
 using AlonAppGame.Views;
+using AlonAppGame.Helper;
 namespace AlonAppGame
 {
 
@@ -33,7 +34,7 @@ namespace AlonAppGame
                 return new Window(new AppShell());
 
             }
-            return new Window(new NavigationPage(new SignInPage(new ViewModels.SignInPageViewModel())));
+            return new Window(new NavigationPage(ServiceHelper.GetService<SignInPage>()));
         }
     }
     }

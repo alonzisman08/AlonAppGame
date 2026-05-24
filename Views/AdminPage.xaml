@@ -8,13 +8,29 @@
             Text="Welcome to admin page !"
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
-        <Button 
+        <Button
             Text="Users List"
             HorizontalOptions="Center"
             WidthRequest="200"
             CornerRadius="8"
             BackgroundColor="CadetBlue"
             Command="{Binding GoToUsersListCommand}" />
+        <Button
+            Text="Add New Trip"
+            HorizontalOptions="Center"
+            WidthRequest="200"
+            CornerRadius="8"
+            Margin="0,10,0,0"
+            BackgroundColor="CadetBlue"
+            Command="{Binding GoToAddTripCommand}" />
+        <Button
+            Text="Trips List"
+            HorizontalOptions="Center"
+            WidthRequest="200"
+            CornerRadius="8"
+            Margin="0,10,0,0"
+            BackgroundColor="CadetBlue"
+            Command="{Binding GoToTripsListCommand}" />
     </VerticalStackLayout>
     
     

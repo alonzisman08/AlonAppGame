@@ -1,5 +1,5 @@
 ﻿using AlonAppGame.Models;
-using AlonAppGame.Service;
+using AlonAppGame.Service.DBService;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using AlonAppGame.Views; // כדי להכיר את SignInPage
+using AlonAppGame.Helper;
 
 
 namespace AlonAppGame.ViewModels
@@ -47,8 +48,11 @@ namespace AlonAppGame.ViewModels
         public ICommand UpdateUserCommand { get; }
         public ICommand DeleteUserCommand { get; } // 1. הוספנו את ההכרזה על הפקודה
 
-        public UserDetailsPageViewModel()
+        private readonly IAppUserRepository _userRepository;
+
+        public UserDetailsPageViewModel(IAppUserRepository userRepository)
         {
+            _userRepository = userRepository;
             UpdateUserCommand = new Command(async () => await UpdateButton_Clicked());
             DeleteUserCommand = new Command(async () => await DeleteButton_Clicked()); // 2. חיברנו אותה לפונקציה
         }
@@ -64,19 +68,22 @@ namespace AlonAppGame.ViewModels
 
         private async Task UpdateButton_Clicked()
         {
-            // עדכון האובייקט מהנתונים החדשים שהוקלדו
             ReceivedUser.FirstName = FirstName;
             ReceivedUser.LastName = LastName;
             ReceivedUser.UserEmail = Email;
             ReceivedUser.UMobile = Mobile;
 
-            // שמירה ב-DB 
-            DBMokup db = new DBMokup();
-            db.UpdateUser(ReceivedUser);
-
-            // חזרה לדף הקודם
-            await Shell.Current.GoToAsync("..");
-
+            try
+            {
+                await _userRepository.UpdateAsync(ReceivedUser);
+                await Shell.Current.GoToAsync("..");
+            }
+            catch (Exception ex)
+            {
+                var page = Application.Current?.Windows[0].Page;
+                if (page != null)
+                    await page.DisplayAlert("Update Error", ex.Message, "OK");
+            }
         }
         private async Task DeleteButton_Clicked()
         {
@@ -84,9 +91,8 @@ namespace AlonAppGame.ViewModels
 
 
 
-            // 2. ביצוע המחיקה מה-DB
-            DBMokup db = new DBMokup();
-            db.RemoveUser(ReceivedUser);
+            // 2. ביצוע המחיקה מ-Firebase
+            await _userRepository.DeleteAsync(ReceivedUser);
 
             // 3. בדיקה: מי המשתמש המחובר כרגע?
             var app = (App.Current as App);
@@ -105,7 +111,7 @@ namespace AlonAppGame.ViewModels
 
                 // החלפת העמוד הראשי של האפליקציה (איפוס ניווט מלא)
                 // וודא שיש לך למעלה: using AlonAppGame.Views;
-                Application.Current.Windows[0].Page = new NavigationPage(new SignInPage(new SignInPageViewModel()));
+                Application.Current.Windows[0].Page = new NavigationPage(ServiceHelper.GetService<SignInPage>());
             }
             else
             {

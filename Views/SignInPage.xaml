@@ -7,30 +7,26 @@
             NavigationPage.HasNavigationBar="False"
             FlowDirection="RightToLeft">
     <ContentPage.Background>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Offset="0.0" Color="#087e8b"/>
-            <GradientStop Offset="0.5" Color="#087e8b"/>
-            <GradientStop Offset="1.0" Color="#f4f9e9"/>
-        </LinearGradientBrush>
+        <SolidColorBrush Color="White" />
     </ContentPage.Background>
 
+    <ScrollView>
     <VerticalStackLayout
     Padding="30"
-    Spacing="25"
+    Spacing="20"
     VerticalOptions="Center">
 
-        <!-- כותרת -->
-        <Label
-        Text="כניסה"
-        FontAttributes="Bold"
-        FontSize="25"
-        VerticalOptions="Center"
-        TextColor="Snow"/>
+        <!-- לוגו -->
+        <Image
+        Source="image.png"
+        HeightRequest="150"
+        Aspect="AspectFit"
+        HorizontalOptions="Center" />
 
         <!-- אימייל -->
         <Border
         Padding="10"
-        Stroke="#ccc"
+        Stroke="Black"
         StrokeShape="RoundRectangle 8"
         StrokeThickness="1">
 
@@ -39,13 +35,14 @@
             Keyboard="Email"
             FontSize="18"
             Placeholder="Email"
-            TextColor="Wheat"
+            TextColor="Black"
+            PlaceholderColor="Black"
             ReturnType="Go"/>
         </Border>
 
         <!-- סיסמה -->
         <Border
-        Stroke="#ccc"
+        Stroke="Black"
         StrokeShape="RoundRectangle 8"
         StrokeThickness="1">
 
@@ -60,7 +57,8 @@
                 FontSize="18"
                 IsPassword="{Binding EntryAsPassword}"
                 Placeholder="סיסמה"
-                TextColor="Wheat"
+                TextColor="Black"
+                PlaceholderColor="Black"
                 VerticalOptions="Center"/>
 
                 <Button
@@ -71,7 +69,7 @@
                 HorizontalOptions="End"
                 FontFamily="MyMaterialSymbols"
                 Text="{Binding togglePasswordButtonText}"
-                TextColor="White"
+                TextColor="Black"
                 Command="{Binding ShowPasswordCommand}"
                 VerticalOptions="Center"/>
             </Grid>
@@ -83,6 +81,7 @@
         CornerRadius="8"
         FontSize="18"
         HeightRequest="50"
+        BackgroundColor="#087e8b"
         TextColor="White"
         Command="{Binding SignInCommand}"
        />
@@ -90,8 +89,8 @@
         <HorizontalStackLayout 
          Spacing="10"
          VerticalOptions="Center">
-            <CheckBox IsChecked="{Binding RememberMeChecked}" Color="White"/>
-            <Label Text="Remember me" TextColor="wheat" FontSize="16"/>
+            <CheckBox IsChecked="{Binding RememberMeChecked}" Color="#087e8b"/>
+            <Label Text="Remember me" TextColor="Black" FontSize="16"/>
         </HorizontalStackLayout>
         <!-- שגיאה -->
         <Label
@@ -106,20 +105,27 @@
         <HorizontalStackLayout
         HorizontalOptions="Center"
         VerticalOptions="Center"
+        Spacing="5"
         Margin="0,10,0,0">
 
             <Label
             Text="DON'T HAVE A USER?"
-            TextColor="White"
-            FontSize="16"/>
+            TextColor="Black"
+            FontSize="16"
+            VerticalOptions="Center"/>
 
             <Button
             BackgroundColor="Transparent"
             Text="REGISTER"
-            TextColor="BlueViolet"
+            TextColor="Black"
+            FontAttributes="Bold"
             FontSize="16"
+            Padding="0"
+            BorderWidth="0"
+            VerticalOptions="Center"
             Command="{Binding GoToSignUpCommand}"
         />
         </HorizontalStackLayout>
     </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

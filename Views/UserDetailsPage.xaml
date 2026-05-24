@@ -49,7 +49,7 @@
             </Border>
 
             <Border Margin="0,0,0,10" Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8">
-                <Entry Text="{Binding Email}" Placeholder="Email" TextColor="White" PlaceholderColor="LightGray"/>
+                <Entry Text="{Binding Email}" Placeholder="Email" TextColor="Gray" PlaceholderColor="LightGray" IsReadOnly="True"/>
             </Border>
 
             <Border Margin="0,0,0,10" Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8">

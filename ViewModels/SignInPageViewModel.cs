@@ -1,21 +1,17 @@
-﻿using AlonAppGame.Service;
+﻿using AlonAppGame.Service.DBService;
 using AlonAppGame.Views;
+using AlonAppGame.Helper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
-//using static Android.Media.MediaDrm;
-//using static Android.Media.MediaDrm;
-//using static Android.Media.MediaDrm;
-//using static Android.Media.MediaDrm;
 
 namespace AlonAppGame.ViewModels
 {
     public class SignInPageViewModel : ViewModelBase
     {
-        DBMokup _db;
         private string _userName;
         private string _password;
         private string _togglePasswordButtonText;
@@ -29,9 +25,12 @@ namespace AlonAppGame.ViewModels
         public ICommand SignInCommand { get; }
         public ICommand GoToSignUpCommand { get; }
 
-        public SignInPageViewModel()
+        private readonly IAppUserRepository _userRepository;
+
+        public SignInPageViewModel(IAppUserRepository userRepository)
         {
-            _db = new DBMokup();
+            _userRepository = userRepository;
+
             EntryAsPassword = true;
             togglePasswordButtonText = "\ue8f4";
             SignInMessageVisible = false;
@@ -41,7 +40,7 @@ namespace AlonAppGame.ViewModels
             SignInCommand = new Command(SignInButton, CanSignIn);
             GoToSignUpCommand = new Command(() =>
             {
-                Application.Current!.MainPage = new SignUpPage();
+                Application.Current!.Windows[0].Page = ServiceHelper.GetService<SignUpPage>();
             });
 
         }
@@ -164,20 +163,26 @@ namespace AlonAppGame.ViewModels
                 togglePasswordButtonText = "\ue8f5";
         }
 
-        private void SignInButton()
+        private async void SignInButton()
         {
             SignInMessageVisible = true;
 
-            if (_db.isExist(UserName, UserPassword))
+            try
             {
-                (App.Current as App)!.CurrentUser = _db.GetUserByEmail(UserName);
-                _loginMessage = string.Empty;
+                var user = await _userRepository.SignInAsync(UserName, UserPassword);
 
-                Application.Current!.MainPage = new AppShell();
+                // שומרים את הסיסמה בזיכרון בלבד (JsonIgnore — לא נשמרת ב-DB)
+                // כדי לאפשר RemoveAuth (אימות מחדש) בעת מחיקת משתמש
+                user.UserPassword = UserPassword;
+
+                (App.Current as App)!.CurrentUser = user;
+                loginMessage = string.Empty;
+
+                Application.Current!.Windows[0].Page = new AppShell();
             }
-            else
+            catch (Exception)
             {
-                _loginMessage = "user does not exist!";
+                loginMessage = "Email or password is incorrect!";
                 SignInColor = Colors.Red;
             }
         }

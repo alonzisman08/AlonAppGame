@@ -17,7 +17,7 @@ namespace AlonAppGame.Service
             {
                 _users.Add(new AppUser { FirstName = "Alon", LastName = "Zisman", UserEmail = "a", UserPassword = "a", IsAdmin = true });
                 _users.Add(new AppUser { FirstName = "Yali", LastName = "Matok", UserEmail = "b", UserPassword = "b" });
-                _users.Add(new AppUser { FirstName = "dor", LastName = "meltzer", UserEmail = "user2@mail.com", UserPassword = "pass2" });
+                _users.Add(new AppUser { FirstName = "dor", LastName = "meltzer", UserEmail = "c", UserPassword = "c" });
             }
         }
         public bool isExist(string uEmail, string uPass)

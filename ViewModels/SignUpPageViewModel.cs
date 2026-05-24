@@ -1,6 +1,7 @@
 ﻿using AlonAppGame.Models;
-using AlonAppGame.Service;
+using AlonAppGame.Service.DBService;
 using AlonAppGame.Views;
+using AlonAppGame.Helper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,8 +13,6 @@ namespace AlonAppGame.ViewModels
 {
     public class SignUpPageViewModel : ViewModelBase
     {
-        DBMokup _db;
-
         private string? _firstName;
         private string? _lastName;
         private string? _email;
@@ -26,9 +25,11 @@ namespace AlonAppGame.ViewModels
         public ICommand GoToSignInCommand { get; }
         public INavigation Navigation { get; set; }
 
-        public SignUpPageViewModel()
+        private readonly IAppUserRepository _userRepository;
+
+        public SignUpPageViewModel(IAppUserRepository userRepository)
         {
-            _db = new DBMokup();
+            _userRepository = userRepository;
 
             EntryAsPassword = true;
             PasswordIconCode = "\ue8f4";
@@ -39,9 +40,10 @@ namespace AlonAppGame.ViewModels
 
         }
 
-        private async Task GoToSignInPage()
+        private Task GoToSignInPage()
         {
-            Application.Current!.Windows[0].Page = new NavigationPage(new SignInPage(new ViewModels.SignInPageViewModel()));
+            Application.Current!.Windows[0].Page = new NavigationPage(ServiceHelper.GetService<SignInPage>());
+            return Task.CompletedTask;
         }
 
         public string FirstName
@@ -143,11 +145,12 @@ namespace AlonAppGame.ViewModels
                 }
             }
         }
+        private bool _isSigningUp;
         private async void SignUp()
         {
-            //Register user into DB
-            //Save User to Current User
-            //Go to Main Page
+            if (_isSigningUp) return;
+            _isSigningUp = true;
+
             string first = (FirstName ?? "").Trim();
             string last = (LastName ?? "").Trim();
             string email = (UserEmail ?? "").Trim();
@@ -164,14 +167,26 @@ namespace AlonAppGame.ViewModels
                 RegDate = DateTime.Now
             };
 
-            _db.AddUser(newUser);
-            if (App.Current is App currentApp)
+            try
             {
-                currentApp.CurrentUser = newUser;
-            }
-            Application.Current!.Windows[0].Page = new AppShell();
+                await _userRepository.CreateAsync(newUser);
 
-            // await Toast.Make($"SignUp new user", ToastDuration.Short, 14).Show();
+                if (App.Current is App currentApp)
+                {
+                    currentApp.CurrentUser = newUser;
+                }
+                Application.Current!.Windows[0].Page = new AppShell();
+            }
+            catch (Exception ex)
+            {
+                var page = Application.Current?.Windows[0].Page;
+                if (page != null)
+                    await page.DisplayAlert("Sign Up Failed", ex.Message, "OK");
+            }
+            finally
+            {
+                _isSigningUp = false;
+            }
         }
         private bool Validate()
         {

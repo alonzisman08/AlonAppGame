@@ -19,6 +19,13 @@ namespace AlonAppGame
             Routing.RegisterRoute(nameof(UserDetailsPage), typeof(UserDetailsPage));
             Routing.RegisterRoute(nameof(AdminPage), typeof(AdminPage));
             Routing.RegisterRoute(nameof(Views.UserDetailsPage), typeof(Views.UserDetailsPage));
+            Routing.RegisterRoute(nameof(AddTripPage), typeof(AddTripPage));
+            Routing.RegisterRoute("QuestionnairePage", typeof(QuestionnairePage));
+            Routing.RegisterRoute("ResultsPage", typeof(ResultsPage));
+            Routing.RegisterRoute("TripViewPage", typeof(TripViewPage));
+            Routing.RegisterRoute("MyTripsPage", typeof(MyTripsPage));
+            Routing.RegisterRoute(nameof(TripsListPage), typeof(TripsListPage));
+            Routing.RegisterRoute("TripDetailsPage", typeof(TripDetailsPage));
         }
 
     }

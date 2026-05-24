@@ -2,6 +2,32 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AlonAppGame.Views.MainPage"
-             Title="MainPage">
+             Title="Home">
 
+    <ContentPage.Background>
+        <SolidColorBrush Color="White" />
+    </ContentPage.Background>
+
+    <VerticalStackLayout VerticalOptions="Center" Spacing="20" Padding="30">
+
+        <!-- לוגו -->
+        <Image
+            Source="image.png"
+            HeightRequest="350"
+            Aspect="AspectFit"
+            HorizontalOptions="Center" />
+
+        <Button Text="Start Questionnaire"
+                Command="{Binding StartQuestionnaireCommand}"
+                BackgroundColor="#087e8b"
+                TextColor="White"
+                FontAttributes="Bold"
+                FontSize="18"
+                CornerRadius="15"
+                HeightRequest="55"
+                WidthRequest="250"
+                HorizontalOptions="Center"
+                Margin="0,20,0,0" />
+
+    </VerticalStackLayout>
 </ContentPage>

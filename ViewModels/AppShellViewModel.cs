@@ -1,5 +1,6 @@
 ﻿using AlonAppGame.Models; // וודא שהמודל של המשתמש מוכר (בשביל CurrentUser)
 using AlonAppGame.Views;
+using AlonAppGame.Helper;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -15,6 +16,8 @@ namespace AlonAppGame.ViewModels
 
         public ICommand AdminLoginCommand { get; }
         public ICommand HomeCommand { get; }
+        public ICommand TripsListCommand { get; }
+        public ICommand MyTripsCommand { get; }
 
         public bool IsAdmin { get => (App.Current as App)?.CurrentUser?.IsAdmin ?? false; }
 
@@ -24,8 +27,9 @@ namespace AlonAppGame.ViewModels
             LogoutCommand = new Command(async () => await Logout());
             HomeCommand = new Command(HomePage);
 
-            // --- 2. חיבור הפקודה לפונקציה ---
             AccountCommand = new Command(async () => await GoToUserDetails());
+            TripsListCommand = new Command(async () => await Shell.Current.GoToAsync(nameof(Views.TripsListPage)));
+            MyTripsCommand = new Command(async () => await Shell.Current.GoToAsync("MyTripsPage"));
         }
 
         // --- 3. הפונקציה שמנווטת לדף העדכון הקיים ---
@@ -63,7 +67,7 @@ namespace AlonAppGame.ViewModels
             (App.Current as App)!.CurrentUser = null;
 
             // איפוס האפליקציה וחזרה למסך הכניסה
-            Application.Current!.Windows[0].Page = new NavigationPage(new SignInPage(new ViewModels.SignInPageViewModel()));
+            Application.Current!.Windows[0].Page = new NavigationPage(ServiceHelper.GetService<SignInPage>());
         }
     }
 }

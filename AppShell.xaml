@@ -55,7 +55,16 @@
     FontSize="24"
     FontFamily="MyMaterialSymbols"
     TextColor="Black"
-    Text="&#xe7fd;" 
+    Text="&#xe7fd;"
+    HorizontalOptions="Start" />
+            <Button
+    Margin="0,5,5,5"
+    BackgroundColor="LightSteelBlue"
+    Command="{Binding MyTripsCommand}"
+    FontSize="24"
+    FontFamily="MyMaterialSymbols"
+    TextColor="Black"
+    Text="&#xe8f0;"
     HorizontalOptions="Start" />
         </HorizontalStackLayout>
     </Shell.TitleView>

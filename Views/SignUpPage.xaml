@@ -2,96 +2,119 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             xmlns:vm="clr-namespace:AlonAppGame.ViewModels" 
+             xmlns:vm="clr-namespace:AlonAppGame.ViewModels"
              x:Class="AlonAppGame.Views.SignUpPage"
              x:DataType="vm:SignUpPageViewModel"
+             NavigationPage.HasNavigationBar="False"
              Title="Create Account">
 
     <ContentPage.Background>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Offset="0.0" Color="#087e8b" />
-            <GradientStop Offset="1.0" Color="#f4f9e9" />
-        </LinearGradientBrush>
-
+        <SolidColorBrush Color="White" />
     </ContentPage.Background>
-    <ContentPage.Resources>
-        <Style x:Key="InvalidEntryStyle" TargetType="Entry">
-            <Setter Property="TextColor" Value="Red" />
-        </Style>
-        <Style x:Key="ValidEntryStyle" TargetType="Entry">
-            <Setter Property="TextColor" Value="Wheat" />
-        </Style>
-    </ContentPage.Resources>
 
-    <Grid
-RowDefinitions="Auto,*,Auto"
-ColumnDefinitions="*,8*,*">
-
-        <!-- כותרת -->
-        <HorizontalStackLayout
-    Grid.Column="1"
-    HorizontalOptions="Center"
-    VerticalOptions="Start">
-            <Label
-        TextColor="White"
-        Text="Create Account"
-        FontSize="24" />
-        </HorizontalStackLayout>
-
-        <!-- טופס הרשמה -->
+    <ScrollView>
         <VerticalStackLayout
-    Grid.Row="1"
-    Grid.Column="1"
-            
-    Margin="0,0,0,0">
+            Padding="30"
+            Spacing="15"
+            VerticalOptions="Center">
+
+            <!-- לוגו -->
+            <Image
+                Source="image.png"
+                HeightRequest="150"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
 
             <!-- שדה שם פרטי -->
-            <Border Margin="0,0,0,10" Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8"  StrokeThickness="1">
-                <Entry FontSize="18" Placeholder="First Name" TextColor="Wheat" Text="{Binding FirstName}" />
+            <Border Padding="10" Stroke="Black" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                <Entry FontSize="18"
+                       Placeholder="First Name"
+                       TextColor="Black"
+                       PlaceholderColor="Black"
+                       Text="{Binding FirstName}" />
             </Border>
 
             <!-- שדה שם משפחה -->
-            <Border Margin="0,0,0,10" Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8" StrokeThickness="1">
-                <Entry FontSize="18" Placeholder="Last Name" TextColor="Wheat" Text="{Binding LastName}" />
+            <Border Padding="10" Stroke="Black" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                <Entry FontSize="18"
+                       Placeholder="Last Name"
+                       TextColor="Black"
+                       PlaceholderColor="Black"
+                       Text="{Binding LastName}" />
             </Border>
 
             <!-- שדה דוא"ל -->
-            <Border Margin="0,0,0,10" Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8" StrokeThickness="1">
-                <Entry Keyboard="Email" FontSize="18" Placeholder="Email" TextColor="Wheat" Text="{Binding UserEmail}" />
+            <Border Padding="10" Stroke="Black" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                <Entry Keyboard="Email"
+                       FontSize="18"
+                       Placeholder="Email"
+                       TextColor="Black"
+                       PlaceholderColor="Black"
+                       Text="{Binding UserEmail}" />
             </Border>
 
-            <!--שדה סיסמה-->
-            <Border Margin="0,0,0,10" Stroke="#ccc" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+            <!-- שדה סיסמה -->
+            <Border Stroke="Black" StrokeShape="RoundRectangle 8" StrokeThickness="1">
                 <Grid Padding="10" ColumnDefinitions="*,Auto" VerticalOptions="Center">
-                    <Entry x:Name="PasswordEntry" IsPassword="{Binding EntryAsPassword}" BackgroundColor="Transparent"
-                   FontSize="18" Placeholder="Password" TextColor="Wheat" VerticalOptions="Center" Text="{Binding UserPassword}" />
-                    <Button Margin="5,0,0,0" Padding="0" BackgroundColor="Transparent" FontSize="24"
-                    HorizontalOptions="End" TextColor="White" VerticalOptions="Center"
-                    FontFamily="MyMaterialSymbols" Text="{Binding PasswordIconCode}" Command="{Binding ShowPasswordCommand}" />
+                    <Entry x:Name="PasswordEntry"
+                           IsPassword="{Binding EntryAsPassword}"
+                           BackgroundColor="Transparent"
+                           FontSize="18"
+                           Placeholder="Password"
+                           TextColor="Black"
+                           PlaceholderColor="Black"
+                           VerticalOptions="Center"
+                           Text="{Binding UserPassword}" />
+                    <Button Margin="5,0,0,0" Padding="0"
+                            BackgroundColor="Transparent"
+                            FontSize="24"
+                            HorizontalOptions="End"
+                            TextColor="Black"
+                            VerticalOptions="Center"
+                            FontFamily="MyMaterialSymbols"
+                            Text="{Binding PasswordIconCode}"
+                            Command="{Binding ShowPasswordCommand}" />
                 </Grid>
             </Border>
 
             <!-- שדה מספר נייד -->
-            <Border Margin="0,0,0,10" Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8" StrokeThickness="1">
-                <Entry Keyboard="Telephone" FontSize="18" Placeholder="Mobile" TextColor="Wheat" Text="{Binding Mobile}" />
+            <Border Padding="10" Stroke="Black" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                <Entry Keyboard="Telephone"
+                       FontSize="18"
+                       Placeholder="Mobile"
+                       TextColor="Black"
+                       PlaceholderColor="Black"
+                       Text="{Binding Mobile}" />
             </Border>
 
             <!-- כפתור הרשמה -->
-            <Button CornerRadius="8" FontSize="20" HeightRequest="70" Text="Sign Up" TextColor="White" Command="{Binding SignUpCommand}" />
+            <Button CornerRadius="8"
+                    FontSize="18"
+                    HeightRequest="50"
+                    BackgroundColor="#087e8b"
+                    TextColor="White"
+                    Text="Sign Up"
+                    Command="{Binding SignUpCommand}" />
 
             <!-- יש לך כבר חשבון? -->
-            <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
-                <Label Margin="14,0,0,0" 
-                       VerticalTextAlignment="Center" 
-                       TextColor="White"
-                       Text="Already have an account?" 
-                       FontSize="16" />
-                <Button BackgroundColor="Transparent" 
-                        FontSize="16" 
-                        TextColor="BlueViolet" 
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   Spacing="5"
+                                   Margin="0,10,0,0">
+                <Label TextColor="Black"
+                       Text="Already have an account?"
+                       FontSize="16"
+                       VerticalOptions="Center" />
+                <Button BackgroundColor="Transparent"
+                        FontSize="16"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        Padding="0"
+                        BorderWidth="0"
+                        VerticalOptions="Center"
                         Text="Sign In"
-                        Command="{Binding GoToSignInCommand}"/>
+                        Command="{Binding GoToSignInCommand}" />
             </HorizontalStackLayout>
         </VerticalStackLayout>
-    </Grid>
+    </ScrollView>
 </ContentPage>

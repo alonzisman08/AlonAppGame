@@ -4,9 +4,9 @@ namespace AlonAppGame.Views;
 
 public partial class UserDetailsPage : ContentPage
 {
-	public UserDetailsPage()
+	public UserDetailsPage(UserDetailsPageViewModel viewModel)
 	{
 		InitializeComponent();
-        BindingContext = new UserDetailsPageViewModel();
+        BindingContext = viewModel;
     }
 }
